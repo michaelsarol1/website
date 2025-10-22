@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products - Michael Shoes</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #333;
+            background-image: url("{{ url_for('static', filename='ker.jpg') }}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        header {
+            background-color: white;
+            padding: 30px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #ff0000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        main {
+            flex-grow: 1;
+            padding: 50px;
+            color: white;
+        }
+
+        .sneaker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .sneaker-item {
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .sneaker-item img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .sneaker-item h3 {
+            margin-bottom: 5px;
+            color: #ff0000;
+        }
+
+        .sneaker-item p {
+            margin-bottom: 10px;
+        }
+
+        .sneaker-item .sizes,
+        .sneaker-item .colors {
+            margin-bottom: 10px;
+        }
+
+        .sneaker-item label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .sneaker-item select {
+            width: 100%;
+            padding: 5px;
+            border-radius: 3px;
+        }
+
+        .sneaker-item button {
+            background-color: #ff0000;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">Michael Shoes</div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('product') }}">Product</a></li>
+               <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <h2>Michael Shoes Product</h2>
+
+    <div class="sneaker-grid">
+        {% for i in range(1, 13) %}
+            <div class="sneaker-item">
+                <img src="{{ url_for('static', filename='s' ~ i ~ (
+                    '.jpg' if i == 3 or i == 12 else
+                    '.webp' if i in [5, 8, 9, 11] else
+                    '.avif'
+                )) }}" alt="Sneaker {{ i }}">
+                <h3>₱1299</h3>
+                <p>Product {{ i }}</p>
+                <div class="sizes">
+                    <label>Size:</label>
+                    <select>
+                        <option>7</option>
+                        <option>8</option>
+                        <option>9</option>
+                        <option>10</option>
+                        <option>11</option>
+                    </select>
+                </div>
+                <div class="colors">
+                    <label>Color:</label>
+                    <select>
+                        <option>Black</option>
+                        <option>White</option>
+                        <option>Gray</option>
+                    </select>
+                </div>
+                <button>Add to Cart</button>
+            </div>
+        {% endfor %}
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 Michael Shoes. All rights reserved.</p>
+</footer>
+
+<script>
+    function addToCart(name, size, color) {
+        alert(`${name} (Size: ${size}, Color: ${color}) added to cart!`);
+    }
+</script>
+
+</body>
+</html>
